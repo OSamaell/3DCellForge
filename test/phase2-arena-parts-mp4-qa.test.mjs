@@ -192,6 +192,7 @@ describe('Phase 2: 4-View QA, Auto-Orientation & SSRF Protection', () => {
     const reqBody = buildFourViewQaRequestBody(VALID_PNG_DATA_URL, 'Bronze Mask', 'gemini-2.5-flash')
     assert.equal(reqBody.model, 'gemini-2.5-flash')
     assert.equal(reqBody.response_format.type, 'json_object')
+    assert.equal(Object.hasOwn(reqBody, 'temperature'), false)
 
     const normalized = normalizeFourViewQaResult({
       completenessScore: 91.4,

@@ -30,7 +30,7 @@ export const FAL_DEFAULT_MODEL = process.env.FAL_DEFAULT_MODEL || 'fal-ai/trelli
 export const VISION_PROVIDER = process.env.VISION_PROVIDER || 'openai-compatible'
 export const VISION_API_KEY = process.env.VISION_API_KEY || process.env.OPENAI_API_KEY
 export const VISION_API_BASE = process.env.VISION_API_BASE || process.env.OPENAI_API_BASE || 'https://api.openai.com/v1'
-export const VISION_MODEL = process.env.VISION_MODEL || process.env.OPENAI_VISION_MODEL || 'gpt-4.1-mini'
+export const VISION_MODEL = process.env.VISION_MODEL || process.env.OPENAI_VISION_MODEL || 'gpt-6-luna'
 // Legacy aliases preserved for backward compatibility
 export const OPENAI_API_KEY = VISION_API_KEY
 export const OPENAI_API_BASE = VISION_API_BASE

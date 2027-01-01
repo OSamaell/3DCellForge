@@ -96,6 +96,12 @@ API_HOST=127.0.0.1
 
 `OPENAI_API_KEY` 会启用可选的图片理解接口 `/api/3d/analyze`。配置后，上传图片会先被视觉模型识别为资产类型、材质重点、检查重点、展示场景、标签，并生成更适合 image-to-3D 的提示词。没配置时，应用继续使用本地文件名和元数据规则，不会影响基础上传和生成。
 
+**如果你之前照旧版 `.env.example` 配过视觉模型，请在 2027 年 1 月 14 日前改一下配置。**
+
+OpenAI 的 `gpt-4.1-mini` 到期后会关停，项目里默认的视觉模型现在已经换成 `gpt-6-luna`。
+
+如果你本地的 `.env` 或 `.env.local` 里还留着旧配置，把里面的 `VISION_MODEL` 或 `OPENAI_VISION_MODEL` 改成 `gpt-6-luna` 就可以了，不然到期后看图分析和四视图检查都会报错。
+
 如需启用 Hunyuan3D 本地备用模式，先启动你的 Hunyuan3D API 服务，再设置：
 
 ```bash

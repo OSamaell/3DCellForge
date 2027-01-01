@@ -128,6 +128,7 @@ describe('Phase 1: 2026 provider contracts (offline)', () => {
     const body = buildVisionRequestBody(VALID_PNG_DATA_URL, 'mask.png', cfg.model)
     assert.equal(body.model, 'gemini-2.5-flash')
     assert.equal(body.response_format.type, 'json_object')
+    assert.equal(Object.hasOwn(body, 'temperature'), false)
   })
 
   it('rejects client-supplied visionBaseUrl/apiKey overrides to prevent SSRF & key exfiltration (H1/L1)', async () => {

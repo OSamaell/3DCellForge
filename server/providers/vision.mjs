@@ -37,7 +37,7 @@ export function assertNoClientVisionOverride(payload = {}) {
 export function resolveVisionConfig(serverEnv = {}) {
   const provider = String(serverEnv.provider ?? VISION_PROVIDER ?? 'openai-compatible').trim()
   const baseUrl = String(serverEnv.baseUrl ?? VISION_API_BASE ?? 'https://api.openai.com/v1').trim().replace(/\/$/, '')
-  const model = String(serverEnv.model ?? VISION_MODEL ?? 'gpt-4.1-mini').trim()
+  const model = String(serverEnv.model ?? VISION_MODEL ?? 'gpt-6-luna').trim()
   const apiKey = serverEnv.apiKey !== undefined ? serverEnv.apiKey : VISION_API_KEY
 
   return {
@@ -53,7 +53,6 @@ export function buildVisionRequestBody(imageDataUrl, fileName, model) {
   return {
     model,
     response_format: { type: 'json_object' },
-    temperature: 0.2,
     messages: [
       {
         role: 'system',
@@ -93,7 +92,6 @@ export function buildFourViewQaRequestBody(fourViewDataUrl, assetName, model) {
   return {
     model,
     response_format: { type: 'json_object' },
-    temperature: 0.15,
     messages: [
       {
         role: 'system',

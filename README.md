@@ -95,6 +95,12 @@ API_HOST=127.0.0.1
 
 `OPENAI_API_KEY` enables optional image understanding through `/api/3d/analyze`. When configured, uploads are classified by vision into asset type, material focus, inspection notes, scene profile, tags, and a better image-to-3D prompt. Without it, the app keeps using local filename/metadata heuristics.
 
+**If you configured the vision model from an older `.env.example`, update it before January 14, 2027.**
+
+OpenAI is shutting down `gpt-4.1-mini` on that date, so the default vision model here is now `gpt-6-luna`.
+
+Update `VISION_MODEL` or `OPENAI_VISION_MODEL` in your `.env` or `.env.local` to `gpt-6-luna` so image analysis and 4-view QA keep working.
+
 For Hunyuan3D local backup mode, start your local Hunyuan3D API server and set:
 
 ```bash
